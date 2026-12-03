@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Biblioteca | Sistema de Empréstimos</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f4f6f9;
+            color: #263238;
+        }
+
+        header {
+            background: #243b55;
+            color: white;
+            padding: 25px 8%;
+        }
+
+        header h1 {
+            font-size: 25px;
+        }
+
+        header p {
+            margin-top: 8px;
+            color: #cbd5e1;
+        }
+
+        nav {
+            background: white;
+            padding: 15px 8%;
+            display: flex;
+            gap: 25px;
+            border-bottom: 1px solid #ddd;
+        }
+
+        nav a {
+            color: #243b55;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        main {
+            max-width: 1100px;
+            margin: 35px auto;
+            padding: 0 20px;
+        }
+
+        .titulo {
+            margin-bottom: 25px;
+        }
+
+        .titulo h2 {
+            font-size: 26px;
+        }
+
+        .titulo p {
+            color: #64748b;
+            margin-top: 8px;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 3px 10px #0000000a;
+        }
+
+        .card p {
+            color: #64748b;
+            margin-bottom: 12px;
+        }
+
+        .card h3 {
+            font-size: 30px;
+            color: #243b55;
+        }
+
+        .conteudo {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .formulario {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 3px 10px #0000000a;
+        }
+
+        .formulario h3 {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 18px;
+            border: 1px solid #cbd5e1;
+            border-radius: 7px;
+            outline: none;
+        }
+
+        input:focus, select:focus {
+            border-color: #2563eb;
+        }
+
+        button {
+            width: 100%;
+            padding: 13px;
+            border: none;
+            border-radius: 7px;
+            background: #2563eb;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #1d4ed8;
+        }
+
+        .tabela {
+            background: white;
+            padding: 25px;
+            margin-top: 25px;
+            border-radius: 12px;
+            overflow-x: auto;
+        }
+
+        .tabela h3 {
+            margin-bottom: 20px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 14px;
+            text-align: left;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        th {
+            color: #64748b;
+            font-size: 13px;
+        }
+
+        .status {
+            background: #dcfce7;
+            color: #166534;
+            padding: 6px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px;
+            color: #64748b;
+        }
+
+        @media (max-width: 700px) {
+            .cards, .conteudo {
+                grid-template-columns: 1fr;
+            }
+
+            nav {
+                flex-wrap: wrap;
+                gap: 15px;
+            }
+
+            header {
+                padding: 25px 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>Biblioteca Central</h1>
+        <p>Sistema de gerenciamento de livros e empréstimos</p>
+    </header>
+
+    <nav>
+        <a href="#">Início</a>
+        <a href="#livros">Livros</a>
+        <a href="#leitores">Leitores</a>
+        <a href="#emprestimos">Empréstimos</a>
+    </nav>
+
+    <main>
+
+        <section class="titulo">
+            <h2>Painel da Biblioteca</h2>
+            <p>Gerencie os livros, leitores e empréstimos.</p>
+        </section>
+
+        <section class="cards">
+
+            <div class="card">
+                <p>Total de livros</p>
+                <h3>120</h3>
+            </div>
+
+            <div class="card">
+                <p>Livros emprestados</p>
+                <h3>35</h3>
+            </div>
+
+            <div class="card">
+                <p>Leitores cadastrados</p>
+                <h3>80</h3>
+            </div>
+
+        </section>
+
+        <section class="conteudo">
+
+            <div class="formulario" id="livros">
+                <h3>Cadastrar livro</h3>
+
+                <form>
+                    <label for="titulo">Título do livro</label>
+                    <input
+                        type="text"
+                        id="titulo"
+                        placeholder="Ex: Dom Casmurro"
+                    >
+
+                    <label for="autor">Autor</label>
+                    <input
+                        type="text"
+                        id="autor"
+                        placeholder="Nome do autor"
+                    >
+
+                    <label for="ano">Ano de publicação</label>
+                    <input
+                        type="number"
+                        id="ano"
+                        placeholder="Ex: 1899"
+                    >
+
+                    <button type="button">
+                        Cadastrar livro
+                    </button>
+                </form>
+            </div>
+
+           <form id="readerForm">
+  <label for="nome">Nome completo</label>
+  <input
+    type="text"
+    id="nome"
+    name="nome"
+    placeholder="Nome do leitor"
+    required
+  >
+
+  <label for="email">E-mail</label>
+  <input
+    type="email"
+    id="email"
+    name="email"
+    placeholder="leitor@gmail.com"
+    required
+  >
+
+  <button type="submit">Cadastrar leitor</button>
+</form>
+            </div>
+
+        </section>
+
+        <section class="formulario" id="emprestimos"
+            style="margin-top: 25px;">
+
+            <h3>Registrar empréstimo</h3>
+
+            <form>
+                <label for="livro">Livro</label>
+                <select id="livro">
+                    <option>Selecione um livro</option>
+                    <option>Dom Casmurro</option>
+                    <option>O Pequeno Príncipe</option>
+                </select>
+
+                <label for="leitor">Leitor</label>
+                <select id="leitor">
+                    <option>Selecione um leitor</option>
+                    <option>João Silva</option>
+                    <option>Maria Santos</option>
+                </select>
+
+                <label for="data">Data do empréstimo</label>
+                <input type="date" id="data">
+
+                <label for="devolucao">Data prevista para devolução</label>
+                <input type="date" id="devolucao">
+
+                <button type="button">
+                    Registrar empréstimo
+                </button>
+            </form>
+        </section>
+
+        <section class="tabela">
+            <h3>Últimos empréstimos</h3>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Livro</th>
+                        <th>Leitor</th>
+                        <th>Devolução</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr>
+                        <td>Dom Casmurro</td>
+                        <td>João Silva</td>
+                        <td>16/12/2026</td>
+                        <td>
+                            <span class="status">Emprestado</span>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td>O Pequeno Príncipe</td>
+                        <td>Maria Santos</td>
+                        <td>10/12/2026</td>
+                        <td>
+                            <span class="status">Emprestado</span>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+    </main>
+
+    <footer>
+        Sistema de Biblioteca © 2026
+    </footer>
+
+</body>
+</html>

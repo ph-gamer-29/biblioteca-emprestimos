@@ -1,0 +1,15 @@
+{
+  "name": "biblioteca-emprestimos",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Prototipo de API Express e interface web para emprestimos de biblioteca",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.120.0",
+    "dotenv": "^18.0.10",
+    "express": "^5.1.0"
+  }
+}
